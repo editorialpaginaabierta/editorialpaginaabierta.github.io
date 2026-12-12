@@ -4,66 +4,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Editorial Página Abierta. Editorial independiente chilena dedicada a la literatura y la cultura de acceso gratuito.">
+
+    <meta name="theme-color" content="#234e48">
+
     <title>Editorial Página Abierta</title>
+
     <style>
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        :root {
+            --verde-oscuro: #234e48;
+            --verde-profundo: #183b36;
+            --verde-claro: #368b80;
+            --crema: #f5efe3;
+            --texto: #252525;
+            --blanco: #ffffff;
+            --dorado: #c9a66b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f5efe3;
-            color: #252525;
+            background: var(--crema);
+            color: var(--texto);
             line-height: 1.6;
         }
+
         header {
-            background: #234e48;
+            background: var(--verde-oscuro);
             color: white;
-            padding: 30px 20px;
+            padding: 35px 20px;
             text-align: center;
         }
-        header h1 { margin: 0; }
+
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
         nav {
-            background: #183b36;
+            background: var(--verde-profundo);
             padding: 15px;
             text-align: center;
         }
+
         nav a {
             color: white;
-            margin: 10px;
+            margin: 8px 12px;
             text-decoration: none;
             display: inline-block;
         }
+
+        nav a:hover {
+            color: var(--dorado);
+        }
+
         .hero {
             text-align: center;
-            padding: 70px 20px;
-            background: #368b80;
+            padding: 80px 20px;
+            background: linear-gradient(
+                135deg,
+                #234e48,
+                #368b80
+            );
             color: white;
         }
+
         .hero h2 {
-            font-size: 36px;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 5vw, 42px);
             margin-top: 0;
+            color: white;
         }
+
+        .hero p {
+            font-size: 18px;
+        }
+
         .boton {
             display: inline-block;
-            background: #f5efe3;
-            color: #234e48;
+            background: var(--verde-oscuro);
+            color: white;
             padding: 12px 25px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
+            transition: background 0.2s;
         }
+
+        .boton:hover {
+            background: var(--verde-claro);
+        }
+
+        .hero .boton,
+        .panel .boton {
+            background: var(--crema);
+            color: var(--verde-oscuro);
+        }
+
+        .hero .boton:hover,
+        .panel .boton:hover {
+            background: #e5d9c3;
+        }
+
         section {
             max-width: 1100px;
             margin: auto;
-            padding: 40px 20px;
+            padding: 45px 20px;
         }
-        h2 { color: #234e48; }
-        .hero h2 { color: white; }
+
+        h2 {
+            color: var(--verde-oscuro);
+            font-family: Georgia, serif;
+            font-size: 30px;
+        }
+
+        h3 {
+            color: var(--verde-oscuro);
+        }
+
+        a {
+            color: var(--verde-oscuro);
+        }
+
+        .encabezado-seccion {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: var(--verde-oscuro);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* CATÁLOGO DE LIBROS */
+
+        .libros {
+            display: grid;
+            gap: 25px;
+        }
+
+        .libro {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 30px;
+            background: white;
+            border: 1px solid #ded8cc;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .portada {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.18);
+        }
+
+        .informacion-libro h3 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin: 12px 0 5px;
+        }
+
+        .autor {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .subtitulo {
+            font-style: italic;
+            color: #666;
+        }
+
+        .ficha {
+            background: var(--crema);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .ficha p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .gratuito {
+            color: var(--verde-oscuro);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* COLECCIONES */
+
         .colecciones {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
             gap: 20px;
         }
+
         .tarjeta {
             background: white;
             padding: 25px;
@@ -71,25 +230,106 @@
             border: 1px solid #ded8cc;
             text-align: center;
         }
+
+        .tarjeta h3 {
+            margin-top: 0;
+        }
+
+        .estado {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .disponible {
+            color: #234e48;
+            font-weight: bold;
+        }
+
+        /* PANELES INSTITUCIONALES */
+
+        .panel {
+            background: var(--verde-oscuro);
+            color: white;
+            padding: 40px 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .panel h2 {
+            color: white;
+            margin-top: 0;
+        }
+
         footer {
-            background: #234e48;
+            background: var(--verde-oscuro);
             color: white;
             text-align: center;
-            padding: 30px 20px;
+            padding: 35px 20px;
         }
-        footer a { color: white; }
+
+        footer h3 {
+            color: white;
+        }
+
+        footer a {
+            color: white;
+            margin: 5px;
+        }
+
+        .enlaces-footer {
+            margin: 20px 0;
+        }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media (max-width: 650px) {
+            .libro {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .portada {
+                max-width: 240px;
+                margin: auto;
+            }
+
+            .informacion-libro h3 {
+                font-size: 26px;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            nav a {
+                font-size: 14px;
+                margin: 6px;
+            }
+
+            .informacion-libro .boton {
+                display: block;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+<!-- ENCABEZADO -->
 
 <header id="inicio">
     <h1>📖 Editorial Página Abierta</h1>
     <p>Editorial independiente chilena</p>
 </header>
 
+<!-- MENÚ PRINCIPAL -->
+
 <nav>
     <a href="#inicio">Inicio</a>
     <a href="#catalogo">Catálogo</a>
+    <a href="#colecciones">Colecciones</a>
     <a href="#nosotros">Quiénes somos</a>
     <a href="#licencias">Licencias</a>
     <a href="#publicar">Publica tu historia</a>
@@ -98,88 +338,367 @@
     <a href="#contacto">Contacto</a>
 </nav>
 
+<!-- PRESENTACIÓN -->
+
 <div class="hero">
+
     <h2>Historias libres, cultura para todos.</h2>
-    <p>Literatura, creatividad y cultura de acceso gratuito.</p>
-    <a class="boton" href="#catalogo">Explorar biblioteca</a>
+
+    <p>
+        Literatura, creatividad y cultura
+        de acceso gratuito.
+    </p>
+
+    <a class="boton" href="#catalogo">
+        Explorar biblioteca
+    </a>
+
 </div>
 
+<!-- BIBLIOTECA DIGITAL -->
+
 <section id="catalogo">
-    <h2>Biblioteca digital</h2>
-    <p>Estamos preparando nuestras primeras publicaciones.</p>
 
-    <div class="colecciones">
-        <div class="tarjeta">
-            <h3>📚 Narrativa</h3>
-            <p>Novelas, cuentos y relatos.</p>
-            <small>Próximamente</small>
-            <h3>La página en blanco</h3>
+    <div class="encabezado-seccion">
 
-<p><strong>Autor:</strong> A de Soya</p>
-
-<p>Colección Narrativa · N.º 001</p>
-
-<p>Gabriel descubre un cuaderno mágico que
-lo transporta a Umbrelia, un reino donde
-los libros y la lectura están prohibidos.
-Una aventura sobre la libertad de imaginar
-y el poder de las historias.</p>
-
-<p>Todo público | PDF | 17 páginas</p>
-
-<p>Licencia: CC BY-NC-SA 4.0</p>
-
-<a class="boton"
-   href="La_pagina_en_blanco_A_de_Soya.pdf"
-   target="_blank" rel="noopener">
-   Leer y descargar gratis
-</a>
-        </div>
-        <div class="tarjeta">
-            <h3>🎨 Cómics</h3>
-            <p>Historietas y novelas gráficas.</p>
-            <small>Próximamente</small>
-        </div>
-        <div class="tarjeta">
-            <h3>📜 Clásicos</h3>
-            <p>Literatura de dominio público.</p>
-            <small>Próximamente</small>
-        </div>
-        <div class="tarjeta">
-            <h3>🎓 Educación</h3>
-            <p>Guías y publicaciones educativas.</p>
-            <h3>La página en blanco</h3>
-
-<section id="nosotros">
-    <h2>Quiénes somos</h2>
-    <p>Editorial Página Abierta es una iniciativa editorial independiente chilena dedicada a promover la lectura, la creatividad y el acceso gratuito a la cultura.</p>
-    <p>Respetamos los derechos de autor y promovemos la publicación responsable mediante licencias Creative Commons.</p>
-</section>
-
-<section id="licencias">
-    <h2>Creative Commons</h2>
-    <h3>CC BY-NC-SA 4.0</h3>
-    <p>Nuestras obras originales autorizadas bajo esta licencia pueden compartirse y adaptarse con fines no comerciales, reconociendo la autoría y manteniendo la misma licencia en las adaptaciones.</p>
-    <p>Las obras de terceros conservan sus respectivas licencias y condiciones de uso.</p>
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
-        Consultar licencia oficial
-    </a>
-</section>
-
-<section id="publicar">
-    <div style="background:#234e48;
-                color:white;
-                padding:40px 20px;
-                border-radius:12px;
-                text-align:center;">
-
-        <h2 style="color:white;">
-            ¡Tu historia merece ser leída!
-        </h2>
+        <h2>📚 Biblioteca digital</h2>
 
         <p>
-            Comparte tus novelas, cuentos, cómics
-            y relatos con el mundo.
+            Descubre nuestras publicaciones y disfruta
+            de la lectura sin barreras económicas.
+        </p>
+
+        <p>
+            Todas nuestras publicaciones disponibles
+            son de acceso gratuito.
+        </p>
+
+    </div>
+
+    <div class="libros">
+
+        <!-- PUBLICACIÓN N.º 001 -->
+
+        <article class="libro">
+
+            <div>
+
+                <img
+                    class="portada"
+                    src="portada-la-pagina-en-blanco.jpg"
+                    alt="Portada de La página en blanco, de A de Soya"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="informacion-libro">
+
+                <span class="etiqueta">
+                    PUBLICACIÓN N.º 001
+                </span>
+
+                <h3>La página en blanco</h3>
+
+                <p class="subtitulo">
+                    Una aventura sobre la libertad de imaginar
+                </p>
+
+                <p class="autor">
+                    A de Soya
+                </p>
+
+                <h4>Sinopsis</h4>
+
+                <p>
+                    Gabriel, un joven del sur de Chile,
+                    descubre un misterioso cuaderno que
+                    lo transporta a Umbrelia, un reino
+                    donde los libros y la lectura están
+                    prohibidos.
+                </p>
+
+                <p>
+                    Junto a Elena, emprenderá una aventura
+                    para devolverle al pueblo la libertad
+                    de imaginar y descubrirá que las
+                    historias tienen el poder de
+                    transformar el mundo.
+                </p>
+
+                <div class="ficha">
+
+                    <p>
+                        <strong>Colección:</strong>
+                        Narrativa
+                    </p>
+
+                    <p>
+                        <strong>Género:</strong>
+                        Fantasía y reflexión
+                    </p>
+
+                    <p>
+                        <strong>Clasificación:</strong>
+                        Todo público
+                    </p>
+
+                    <p>
+                        <strong>Extensión:</strong>
+                        17 páginas
+                    </p>
+
+                    <p>
+                        <strong>Formato:</strong>
+                        Libro digital PDF
+                    </p>
+
+                    <p>
+                        <strong>Edición:</strong>
+                        Diciembre de 2026
+                    </p>
+
+                    <p>
+                        <strong>Editorial:</strong>
+                        Editorial Página Abierta
+                    </p>
+
+                    <p>
+                        <strong>Licencia:</strong>
+                        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            CC BY-NC-SA 4.0
+                        </a>
+                        (en lo aplicable)
+                    </p>
+
+                    <p>
+                        <strong>Créditos:</strong>
+                        Dirección creativa de A de Soya.
+                        Redacción e ilustración desarrolladas
+                        con inteligencia artificial.
+                    </p>
+
+                </div>
+
+                <p class="gratuito">
+                    Acceso gratuito
+                </p>
+
+                <a class="boton"
+                   href="La_pagina_en_blanco_A_de_Soya.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    📖 Leer libro
+                </a>
+
+                <a class="boton"
+                   href="La_pagina_en_blanco_A_de_Soya.pdf"
+                   download>
+                    ⬇ Descargar PDF
+                </a>
+
+            </div>
+
+        </article>
+
+        <!-- AGREGAR FUTURAS PUBLICACIONES AQUÍ -->
+
+    </div>
+
+</section>
+
+<!-- COLECCIONES EDITORIALES -->
+
+<section id="colecciones">
+
+    <div class="encabezado-seccion">
+
+        <h2>Nuestras colecciones</h2>
+
+        <p>
+            Diferentes formas de descubrir
+            la literatura y el conocimiento.
+        </p>
+
+    </div>
+
+    <div class="colecciones">
+
+        <div class="tarjeta">
+
+            <h3>📚 Narrativa</h3>
+
+            <p>Novelas, cuentos y relatos.</p>
+
+            <p class="disponible">
+                1 publicación disponible
+            </p>
+
+            <a href="#catalogo">
+                Explorar colección
+            </a>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>🎨 Cómics</h3>
+
+            <p>
+                Historietas y novelas gráficas.
+            </p>
+
+            <p class="estado">
+                Próximamente
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>📜 Clásicos</h3>
+
+            <p>
+                Literatura de dominio público.
+            </p>
+
+            <p class="estado">
+                Próximamente
+            </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>🎓 Educación</h3>
+
+            <p>
+                Guías y publicaciones educativas.
+            </p>
+
+            <p class="estado">
+                Próximamente
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUIÉNES SOMOS -->
+
+<section id="nosotros">
+
+    <h2>Quiénes somos</h2>
+
+    <p>
+        Editorial Página Abierta es una iniciativa
+        editorial independiente chilena dedicada
+        a promover la lectura, la creatividad y
+        el acceso gratuito a la cultura.
+    </p>
+
+    <p>
+        Creemos que las historias tienen el poder
+        de conectar personas, despertar la
+        imaginación y transformar el mundo.
+    </p>
+
+    <p>
+        Respetamos los derechos de autor y
+        promovemos la publicación responsable
+        mediante licencias Creative Commons.
+    </p>
+
+    <div class="colecciones">
+
+        <div class="tarjeta">
+            <h3>Acceso gratuito</h3>
+            <p>
+                Libros disponibles sin costos
+                para nuestros lectores.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Respeto a la autoría</h3>
+            <p>
+                Reconocimiento de los autores
+                y sus derechos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Sin exclusividad</h3>
+            <p>
+                Los autores conservan la libertad
+                de publicar en otros espacios.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Sin publicidad</h3>
+            <p>
+                Una biblioteca dedicada
+                a la lectura y la cultura.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LICENCIAS -->
+
+<section id="licencias">
+
+    <h2>Creative Commons</h2>
+
+    <h3>CC BY-NC-SA 4.0</h3>
+
+    <p>
+        Nuestras obras originales autorizadas
+        bajo esta licencia pueden compartirse
+        y adaptarse con fines no comerciales,
+        reconociendo la autoría y manteniendo
+        la misma licencia en las adaptaciones.
+    </p>
+
+    <p>
+        Las licencias se aplican únicamente a
+        los derechos que sus titulares puedan
+        legítimamente autorizar.
+    </p>
+
+    <p>
+        Las obras de terceros conservan sus
+        respectivas licencias y condiciones
+        de uso.
+    </p>
+
+    <a class="boton"
+       href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+       target="_blank"
+       rel="noopener noreferrer">
+        Consultar licencia oficial
+    </a>
+
+</section>
+
+<!-- PUBLICA TU HISTORIA -->
+
+<section id="publicar">
+
+    <div class="panel">
+
+        <h2>¡Tu historia merece ser leída!</h2>
+
+        <p>
+            Comparte tus novelas, cuentos,
+            cómics y relatos con el mundo.
         </p>
 
         <p>
@@ -202,20 +721,32 @@ y el poder de las historias.</p>
         </p>
 
         <small>
-            Las obras estarán sujetas a revisión editorial.
+            Las obras estarán sujetas a
+            revisión editorial.
         </small>
 
     </div>
+
 </section>
 
+<!-- CONTACTO -->
+
 <section id="contacto">
-    <div style="background:#234e48; color:white; padding:40px 20px; border-radius:12px; text-align:center;">
 
-        <h2 style="color:white;">Contacto</h2>
+    <div class="panel">
 
-        <p>¿Tienes preguntas, sugerencias o reclamaciones?</p>
+        <h2>Contacto</h2>
 
-        <p>Comunícate con la administración de Editorial Página Abierta mediante nuestro formulario oficial.</p>
+        <p>
+            ¿Tienes preguntas, sugerencias
+            o reclamaciones?
+        </p>
+
+        <p>
+            Comunícate con la administración
+            de Editorial Página Abierta mediante
+            nuestro formulario oficial.
+        </p>
 
         <a class="boton"
            href="https://forms.gle/xNiXcvNQEeuC7GkVA"
@@ -225,22 +756,66 @@ y el poder de las historias.</p>
         </a>
 
         <p>
-            <small>Consultas · Derechos de autor · Privacidad · Sugerencias</small>
+            <small>
+                Consultas · Derechos de autor
+                · Privacidad · Sugerencias
+            </small>
         </p>
 
     </div>
+
 </section>
-    
+
+<!-- PIE DE PÁGINA -->
+
 <footer>
-    <h3>Editorial Página Abierta</h3>
+
+    <h3>📖 Editorial Página Abierta</h3>
+
     <p>Historias libres, cultura para todos.</p>
-    <p>Chile · Proyecto editorial iniciado en 2026</p>
-    <p>Acceso gratuito · Sin publicidad</p>
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
-        CC BY-NC-SA 4.0
-    </a>
+
+    <p>
+        Chile · Proyecto editorial iniciado en 2026
+    </p>
+
+    <p>
+        Acceso gratuito · Sin publicidad
+        · Sin exclusividad
+    </p>
+
+    <div class="enlaces-footer">
+
+        <a href="reglamento.html">
+            Reglamento editorial
+        </a>
+
+        |
+
+        <a href="privacidad.html">
+            Política de privacidad
+        </a>
+
+        |
+
+        <a href="#contacto">
+            Contacto
+        </a>
+
+    </div>
+
+    <p>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+           target="_blank"
+           rel="noopener noreferrer">
+            CC BY-NC-SA 4.0
+        </a>
+    </p>
+
+    <small>
+        Editorial Página Abierta · 2026
+    </small>
+
 </footer>
 
 </body>
 </html>
-
