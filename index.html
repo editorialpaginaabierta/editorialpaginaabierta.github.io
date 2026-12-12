@@ -1,1 +1,159 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial Página Abierta</title>
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5efe3;
+            color: #252525;
+            line-height: 1.6;
+        }
+        header {
+            background: #234e48;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; }
+        nav {
+            background: #183b36;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background: #368b80;
+            color: white;
+        }
+        .hero h2 {
+            font-size: 36px;
+            margin-top: 0;
+        }
+        .boton {
+            display: inline-block;
+            background: #f5efe3;
+            color: #234e48;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+        h2 { color: #234e48; }
+        .hero h2 { color: white; }
+        .colecciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ded8cc;
+            text-align: center;
+        }
+        footer {
+            background: #234e48;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        footer a { color: white; }
+    </style>
+</head>
+<body>
+
+<header id="inicio">
+    <h1>📖 Editorial Página Abierta</h1>
+    <p>Editorial independiente chilena</p>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#nosotros">Quiénes somos</a>
+    <a href="#licencias">Licencias</a>
+</nav>
+
+<div class="hero">
+    <h2>Historias libres, cultura para todos.</h2>
+    <p>Literatura, creatividad y cultura de acceso gratuito.</p>
+    <a class="boton" href="#catalogo">Explorar biblioteca</a>
+</div>
+
+<section id="catalogo">
+    <h2>Biblioteca digital</h2>
+    <p>Estamos preparando nuestras primeras publicaciones.</p>
+
+    <div class="colecciones">
+        <div class="tarjeta">
+            <h3>📚 Narrativa</h3>
+            <p>Novelas, cuentos y relatos.</p>
+            <small>Próximamente</small>
+        </div>
+        <div class="tarjeta">
+            <h3>🎨 Cómics</h3>
+            <p>Historietas y novelas gráficas.</p>
+            <small>Próximamente</small>
+        </div>
+        <div class="tarjeta">
+            <h3>📜 Clásicos</h3>
+            <p>Literatura de dominio público.</p>
+            <small>Próximamente</small>
+        </div>
+        <div class="tarjeta">
+            <h3>🎓 Educación</h3>
+            <p>Guías y publicaciones educativas.</p>
+            <small>Próximamente</small>
+        </div>
+    </div>
+</section>
+
+<section id="nosotros">
+    <h2>Quiénes somos</h2>
+    <p>Editorial Página Abierta es una iniciativa editorial independiente chilena dedicada a promover la lectura, la creatividad y el acceso gratuito a la cultura.</p>
+    <p>Respetamos los derechos de autor y promovemos la publicación responsable mediante licencias Creative Commons.</p>
+</section>
+
+<section id="licencias">
+    <h2>Creative Commons</h2>
+    <h3>CC BY-NC-SA 4.0</h3>
+    <p>Nuestras obras originales autorizadas bajo esta licencia pueden compartirse y adaptarse con fines no comerciales, reconociendo la autoría y manteniendo la misma licencia en las adaptaciones.</p>
+    <p>Las obras de terceros conservan sus respectivas licencias y condiciones de uso.</p>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+        Consultar licencia oficial
+    </a>
+</section>
+
+<footer>
+    <h3>Editorial Página Abierta</h3>
+    <p>Historias libres, cultura para todos.</p>
+    <p>Chile · Proyecto editorial iniciado en 2026</p>
+    <p>Acceso gratuito · Sin publicidad</p>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+        CC BY-NC-SA 4.0
+    </a>
+</footer>
+
+</body>
+</html>
+
